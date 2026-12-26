@@ -1,0 +1,35 @@
+name: Предложение функции / Feature Request
+description: Предложите улучшение или новую возможность для ConsoleXAll
+title: "[Feature]: "
+labels: ["enhancement"]
+body:
+  - type: textarea
+    id: problem
+    attributes:
+      label: Какую задачу это решает? / Problem or use case
+      description: Опишите сценарий использования, в котором новой возможности не хватает.
+    validations:
+      required: true
+
+  - type: textarea
+    id: solution
+    attributes:
+      label: Предлагаемое решение / Proposed solution
+      description: Как, по вашему мнению, это должно работать в Dynamic Island или Workspace?
+    validations:
+      required: true
+
+  - type: dropdown
+    id: surface
+    attributes:
+      label: Область приложения / Area
+      options:
+        - Dynamic Island (Compact / Advanced)
+        - Workspace
+        - Музыка, аудио и тексты песен
+        - Продуктивность и инструменты
+        - AI / Limits и Live Activities
+        - Оформление и Liquid Glass
+        - Локализация / Настройки / Другое
+    validations:
+      required: false
