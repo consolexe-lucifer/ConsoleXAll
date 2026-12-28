@@ -237,6 +237,9 @@
 - 🤝 Поделитесь приложением с друзьями и коллегами.
 - 🐛 Сообщайте о найденных ошибках через **[Bug Report](https://github.com/consolexe-lucifer/ConsoleXAll/issues/new?template=bug_report.yml)**.
 - 💡 Предлагайте новые функции и улучшения через **[Feature Request](https://github.com/consolexe-lucifer/ConsoleXAll/issues/new?template=feature_request.yml)**.
+- ❤️ **Поддержать разработку** — если вам нравится ConsoleXAll и вы хотите помочь развитию проекта, вы можете добровольно поддержать его через **[Donatty](https://donatty.com/consolexall)**.
+
+ConsoleXAll остаётся бесплатным приложением. Донаты полностью добровольные и не предоставляют платных функций или привилегий.
 
 **Спасибо, что пользуетесь ConsoleXAll и помогаете ему развиваться!**
 

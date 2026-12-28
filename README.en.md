@@ -239,6 +239,9 @@ If ConsoleXAll makes your everyday workflow smoother, you can help the project g
 - 🤝 Share the app with friends and colleagues.
 - 🐛 Report issues via **[Bug Report](https://github.com/consolexe-lucifer/ConsoleXAll/issues/new?template=bug_report.yml)**.
 - 💡 Suggest new features and improvements via **[Feature Request](https://github.com/consolexe-lucifer/ConsoleXAll/issues/new?template=feature_request.yml)**.
+- ❤️ **Support development** — if you enjoy ConsoleXAll and would like to help the project grow, you can make a voluntary donation via **[Donatty](https://donatty.com/consolexall)**.
+
+ConsoleXAll remains a free application. Donations are completely voluntary and do not grant paid features or privileges.
 
 **Thank you for using ConsoleXAll and helping it evolve!**
 
