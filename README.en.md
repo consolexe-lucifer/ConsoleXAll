@@ -32,7 +32,7 @@
   <a href="README.md">Русский</a>
 </p>
 
-> **Language note:** The main in-app interface is currently in Russian. The native installer and built-in updater status also support English.
+> **Language note:** The main in-app interface is currently in Russian. The native installer and built-in update notifications also support English.
 
 <br>
 
@@ -61,7 +61,7 @@ Switch seamlessly between two Island modes that share a unified shell and sub-ta
 
 - **Compact** — a minimal top-edge pill (Live Activity, active music, or clock & weather), smooth two-stage hover preview, and 5 focused tabs without an overview screen.
 - **Advanced** — an expanded Overview with 2 customizable widget slots (choose from 8 widgets), a built-in mini-player, a bottom bar of up to 5 quick actions (choose from 11 tools), and adaptive panel height.
-- Multi-monitor support, Per-Monitor V2 DPI scaling, docked or free placement, and a system tray icon with a custom themed context menu.
+- Multi-monitor support, crisp scaling across mixed-DPI displays (Per-Monitor V2), docked or free placement, and a system tray icon with a custom themed context menu.
 
 <p align="center">
   <img src="assets/02-island-modes.png" alt="Compact and Advanced Dynamic Island modes" width="100%">
@@ -70,7 +70,7 @@ Switch seamlessly between two Island modes that share a unified shell and sub-ta
 ### Music, Visualizer & Lyrics
 
 - **Windows Media integration (SMTC / GSMTC):** automatic active-player detection or quick source selection via a compact audio source menu across Yandex Music, Spotify, browsers, and any player publishing a Windows media session.
-- **Real-time audio visualizer:** 32-band frequency spectrum via isolated WASAPI process-loopback (Windows 10 build 20348+ and Windows 11, with no microphone access and no audio recording), falling back smoothly to session peak levels on earlier builds.
+- **Real-time audio visualizer:** 32-band frequency spectrum for the active player (via WASAPI process-loopback on Windows 10 build 20348+ and Windows 11, with no microphone access and no audio recording), automatically falling back to playback volume levels on earlier Windows builds.
 - **Per-app Audio Mixer:** smooth expandable drawer to adjust individual application volumes and mute states via Windows Core Audio, plus a list of output devices.
 - **Synced & plain-text lyrics (opt-in):** disabled by default; supports online lookup via LRCLIB, local `.lrc` files, sync offset adjustment, and manual scrolling for unsynced lyrics.
 - **Yandex Music favorites:** optional Like/Unlike toggle for the desktop client using standard Windows Active Accessibility (MSAA), without unofficial APIs.
@@ -144,11 +144,11 @@ Themes apply immediately across the Island, Workspace, Settings, notifications, 
 
 - **OS:** Windows 10 (64-bit, x86_64) or Windows 11 (64-bit, x86_64).
   - Media controls (SMTC) require Windows 10 version 1809 or newer.
-  - Isolated per-app frequency visualizer requires Windows 10 build 20348+ or Windows 11; earlier builds fall back to session peak metering.
-- **Runtime:** Starting with `v0.2.1`, the C/C++ runtime (CRT) is statically linked into the executables, so a separate Visual C++ Redistributable installation is no longer required by binary imports.
+  - The 32-band frequency visualizer (WASAPI process-loopback) requires Windows 10 build 20348+ or Windows 11; earlier builds automatically fall back to a playback volume meter.
+- **Runtime libraries:** Starting with `v0.2.1`, the required Visual C++ libraries are built directly into ConsoleXAll, so you do not need to install Visual C++ Redistributable separately.
 - **Administrator privileges:** Not required for either Setup or Portable.
 
-> **Compatibility note:** Standalone verification on clean Windows 10/11 installations without developer tools and across all hardware setups (such as mixed-DPI multi-monitor transitions or edge-case sleep/resume scenarios) has not yet been fully completed.
+> **Compatibility note:** Standalone testing on completely clean Windows 10/11 systems without developer tools and certain hardware setups (such as moving between mixed-DPI monitors or waking from sleep) has not yet been completed across all environments.
 
 ---
 
@@ -180,21 +180,21 @@ Starting with `v0.2.1`, ConsoleXAll ships in two formats on **[Releases](https:/
 
 ### Upgrading from v0.2.0 Preview
 
-**[v0.2.0 Preview](https://github.com/consolexe-lucifer/ConsoleXAll/releases/tag/v0.2.0)** did not include the built-in updater, so upgrading to `v0.2.1` must be done manually:
+**[v0.2.0 Preview](https://github.com/consolexe-lucifer/ConsoleXAll/releases/tag/v0.2.0)** did not include the built-in update system, so upgrading to `v0.2.1` requires a one-time manual step:
 
 1. Exit your running `ConsoleXAll` instance via the system tray icon → **Exit**.
 2. *(Recommended)* Back up your `%APPDATA%\ConsoleXAll\` folder before upgrading.
 3. Run `ConsoleXAll-v0.2.1-win-x64-setup.exe` (recommended) **or** extract the new `ConsoleXAll-v0.2.1-win-x64.zip` into your app folder.
 4. During a normal upgrade, the existing profile in `%APPDATA%\ConsoleXAll\` (settings, notes, tasks, calendar, and locally encrypted keys) is left intact and reused by the new version. If Windows Autostart was enabled, `v0.2.1` updates the startup path on first launch.
 
-### Built-In Updates
+### How the Built-In Update System Works
 
-Starting with `v0.2.1`, ConsoleXAll checks GitHub Releases once a day in the background for stable updates; you can also check manually under **Settings → About**.
+Starting with `v0.2.1`, ConsoleXAll checks GitHub Releases once a day in the background for new stable versions; you can also check manually under **Settings → About**.
 
 - **User consent required:** Downloads and installations never run automatically without your explicit confirmation.
-- **Cryptographic verification:** Before running an update, the updater verifies the release manifest's ECDSA P-256 signature and the downloaded file's SHA-256 checksum.
+- **Authenticity verification:** Before installing an update, the built-in update system verifies the digital update signature (ECDSA P-256) and the downloaded file's SHA-256 checksum.
 
-> **Important note on Windows SmartScreen and code signing:** ConsoleXAll executables (`setup.exe` and `ConsoleXAll.exe`) are **not signed with a commercial Authenticode certificate**. The built-in ECDSA signature verifies update manifests inside the updater, but does not replace Windows Authenticode signing. On first launch, Windows Defender SmartScreen may display an unknown-publisher warning — verify that the file comes from the official Releases page and matches `SHA256SUMS.txt`, then select **More info → Run anyway**.
+> **Important note on Windows SmartScreen and code signing:** ConsoleXAll executables (`setup.exe` and `ConsoleXAll.exe`) are **not signed with a commercial Windows Authenticode certificate**. The built-in digital update signature (ECDSA P-256) protects update checks and downloads inside the app, but it does not replace Windows Authenticode signing. On first launch, Windows Defender SmartScreen may show an unknown-publisher warning — verify that the file comes from the official Releases page and matches `SHA256SUMS.txt`, then select **More info → Run anyway**.
 
 ### Default Keyboard Shortcuts
 
@@ -214,10 +214,10 @@ Settings and local data are stored under `%APPDATA%\ConsoleXAll\`. Windows autos
 
 ## Known Limitations
 
-- **No Authenticode signature:** Executables are not code-signed with an Authenticode certificate; Windows SmartScreen warnings may appear on first run.
-- **Environment coverage:** Standalone clean Windows 10/11 testing without developer tools and certain hardware scenarios (mixed-DPI multi-monitor moves, audio output hot-swapping, sleep/wake edge cases) have not been exhaustively verified.
-- **In-app UI language:** The main interface is currently in Russian (the installer and updater status also support English).
-- **Screen readers:** Custom-rendered surfaces do not yet expose a Windows UI Automation tree (Narrator / NVDA).
+- **No Authenticode signature:** Executables are not signed with a commercial Windows Authenticode certificate; Windows SmartScreen warnings may appear on first launch.
+- **Environment coverage:** Standalone testing on completely clean Windows 10/11 systems without developer tools and certain hardware scenarios (moving between mixed-DPI monitors, hot-swapping audio outputs, waking from sleep) has not been exhaustively verified.
+- **In-app UI language:** The main interface is currently in Russian (the installer and update notifications also support English).
+- **Screen readers:** The app interface does not yet support screen readers (Windows UI Automation, Narrator / NVDA).
 - **Track seeking & audio output:** Seeking works only when the active media player exposes timeline data over Windows SMTC; changing the audio output device opens Windows Sound Settings.
 - **Liquid Glass fallback:** Automatically switches to frosted/matte rendering under RDP, Power Saver, disabled Windows transparency, or unsupported GPU paths.
 
@@ -231,16 +231,16 @@ Settings and local data are stored under `%APPDATA%\ConsoleXAll\`. Windows autos
 
 ---
 
-## Support the Project
+## ❤️ Support the Project
 
-ConsoleXAll grows thanks to user feedback and community support. If you find it useful in your daily workflow, you can help by:
+If ConsoleXAll makes your everyday workflow smoother, you can help the project grow:
 
-- **Starring** this repository on GitHub;
-- **Sharing** ConsoleXAll with friends and colleagues;
-- **Reporting bugs** via **[Bug Report](https://github.com/consolexe-lucifer/ConsoleXAll/issues/new?template=bug_report.yml)**;
-- **Suggesting ideas and improvements** via **[Feature Request](https://github.com/consolexe-lucifer/ConsoleXAll/issues/new?template=feature_request.yml)**.
+- ⭐ Star this repository on GitHub.
+- 🤝 Share the app with friends and colleagues.
+- 🐛 Report issues via **[Bug Report](https://github.com/consolexe-lucifer/ConsoleXAll/issues/new?template=bug_report.yml)**.
+- 💡 Suggest new features and improvements via **[Feature Request](https://github.com/consolexe-lucifer/ConsoleXAll/issues/new?template=feature_request.yml)**.
 
-Thank you to everyone testing ConsoleXAll, sharing feedback, and helping shape the app.
+**Thank you for using ConsoleXAll and helping it evolve!**
 
 ---
 
@@ -248,4 +248,4 @@ Thank you to everyone testing ConsoleXAll, sharing feedback, and helping shape t
 
 ConsoleXAll is distributed under the **[MIT License](LICENSE)**.
 
-ConsoleXAll uses open-source Rust crates and bundles the **Geist** font family (SIL Open Font License 1.1). Full copyright notices and third-party license texts are documented in **[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)** and included with the release packages.
+ConsoleXAll uses open-source Rust crates and bundles the **Geist** font family (SIL Open Font License 1.1). Full copyright notices and third-party license texts are documented in **[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)** and included with both the installer and the portable archive.
