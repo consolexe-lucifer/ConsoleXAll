@@ -34,6 +34,22 @@ application:
 - [`licenses/LICENSE-UNICODE-3.0.txt`](licenses/LICENSE-UNICODE-3.0.txt) — full Unicode License v3 text
 - [`licenses/OFL.txt`](licenses/OFL.txt) — full SIL Open Font License 1.1 text for the bundled Geist font family
 
+### Native Installer & Uninstaller (`ConsoleXAll-v0.2.1-win-x64-setup.exe`)
+
+The optional native Setup installer and uninstaller (`consolexall-setup-ui`) use
+a subset of the same Rust crate ecosystem (`tiny-skia`, `cosmic-text`, `image`,
+`serde_json`, and transitive crates, including patch/minor updates `arrayvec
+0.7.9`, `byteorder 1.5.1`, `memchr 2.8.4`, `smallvec 1.16.7`, and `zlib-rs
+0.6.10` under the same MIT / Apache-2.0 / Unlicense / Zlib licenses), embed the
+**Geist** font family (SIL Open Font License 1.1), and embed the official
+**Inno Setup 6.7.3** installation engine:
+
+- **[Inno Setup](https://jrsoftware.org/isinfo.php)** (`6.7.3`) — Inno Setup
+  License (`Copyright (C) 1997-2026 Jordan Russell. All rights reserved.
+  Portions Copyright (C) 2000-2026 Martijn Laan. All rights reserved.`).
+  Original copyright notices and web site addresses are retained in the
+  redistributed Inno Setup binary engine.
+
 ### tiny-skia / tiny-skia-path 0.11.4 (BSD-3-Clause)
 
 ```text
@@ -230,7 +246,7 @@ Licensed under the **SIL Open Font License, Version 1.1**; the full license text
 is bundled in [`licenses/OFL.txt`](licenses/OFL.txt) and available at
 https://openfontlicense.org.
 
-## Windows APIs, Local Storage & Optional Network Access
+## Windows APIs, Local Storage & Network Access
 
 - **Win32 / DirectComposition / Core Audio / SMTC / WinHTTP:** ConsoleXAll uses
   documented Windows APIs, does not require administrator privileges, does not
@@ -239,6 +255,10 @@ https://openfontlicense.org.
   calendar events, timers, file shelf, quick shortcuts, and optional clipboard
   history (disabled by default) are stored locally. User-supplied AI API keys
   are encrypted locally via Windows DPAPI bound to the current user account.
+- **Automatic update checks (default, read-only):** starting with `v0.2.1`,
+  ConsoleXAll checks public GitHub Releases (`consolexe-lucifer/ConsoleXAll`)
+  once per day to detect new stable versions without sending personal data.
+  Downloading and installing updates require explicit user confirmation.
 - **Optional external services (all disabled by default):**
   - Open-Meteo (only when a weather city is configured);
   - LRCLIB (only when online lyrics lookup is enabled);

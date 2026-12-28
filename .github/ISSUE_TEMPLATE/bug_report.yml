@@ -6,29 +6,71 @@ body:
   - type: markdown
     attributes:
       value: |
-        Спасибо за помощь в улучшении ConsoleXAll. Пожалуйста, не прикладывайте личные токены, API-ключи, пароли и приватные файлы профиля.
+        Спасибо за помощь в улучшении ConsoleXAll!
+        **Важно (конфиденциальность):** пожалуйста, **не прикладывайте** пароли, API-ключи, токены, личные данные и полный каталог профиля приложения (`%APPDATA%\ConsoleXAll\`). Логи прикладывать необязательно.
 
   - type: input
     id: version
     attributes:
-      label: Версия ConsoleXAll / Version
-      placeholder: "v0.2.0"
+      label: Версия ConsoleXAll / ConsoleXAll Version
+      description: Укажите версию из раздела «Настройки → О программе» (например, v0.2.1).
+      placeholder: "v0.2.1"
     validations:
       required: true
 
   - type: input
     id: os
     attributes:
-      label: Версия Windows / OS Version
-      description: Например, Windows 11 24H2 (26100) x64 или Windows 10 22H2 x64
+      label: Версия Windows / Windows Version
+      description: Например, Windows 11 24H2 (26100) x64 или Windows 10 22H2 x64.
       placeholder: "Windows 11 24H2 x64"
+    validations:
+      required: true
+
+  - type: dropdown
+    id: distribution
+    attributes:
+      label: Тип установки / Package Type (Setup or Portable)
+      options:
+        - Установщик (Setup)
+        - Портативная версия (Portable ZIP)
+        - Не знаю / Not sure
+    validations:
+      required: true
+
+  - type: textarea
+    id: description
+    attributes:
+      label: Описание проблемы / Problem Description
+      description: Кратко опишите, что произошло.
+    validations:
+      required: true
+
+  - type: textarea
+    id: steps
+    attributes:
+      label: Шаги воспроизведения / Steps to Reproduce
+      placeholder: |
+        1. Запустить ConsoleXAll
+        2. Открыть ...
+        3. Нажать ...
+    validations:
+      required: true
+
+  - type: textarea
+    id: expected_actual
+    attributes:
+      label: Ожидаемое и фактическое поведение / Expected vs. Actual Behavior
+      placeholder: |
+        Ожидалось / Expected: ...
+        Произошло / Actual: ...
     validations:
       required: true
 
   - type: dropdown
     id: appearance
     attributes:
-      label: Тема и режим островка / Theme & Island Mode
+      label: Тема и режим островка (необязательно) / Theme & Island Mode (optional)
       options:
         - Liquid Glass · Advanced
         - Liquid Glass · Compact
@@ -41,28 +83,9 @@ body:
       required: false
 
   - type: textarea
-    id: description
+    id: attachments
     attributes:
-      label: Описание проблемы / What happened?
-      description: Кратко опишите, что пошло не так и чего вы ожидали.
-    validations:
-      required: true
-
-  - type: textarea
-    id: steps
-    attributes:
-      label: Шаги воспроизведения / Steps to reproduce
-      placeholder: |
-        1. Запустить ConsoleXAll
-        2. Открыть ...
-        3. Нажать ...
-    validations:
-      required: true
-
-  - type: textarea
-    id: context
-    attributes:
-      label: Дополнительные детали / Additional context
-      description: Масштаб экрана (DPI), количество мониторов, скриншоты без личных данных.
+      label: Скриншот, видео или дополнительные детали (необязательно) / Screenshot, Video or Extra Context (optional)
+      description: При необходимости перетащите сюда скриншот или короткое видео (без личных данных), укажите масштаб экрана (DPI) или количество мониторов.
     validations:
       required: false

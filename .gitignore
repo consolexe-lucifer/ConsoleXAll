@@ -1,3 +1,4 @@
+# OS & binary artifacts
 .DS_Store
 Thumbs.db
 desktop.ini
@@ -5,3 +6,35 @@ desktop.ini
 *.exe
 *.pdb
 *.dmp
+*.mdmp
+
+# Release signing & updater assets (publish via GitHub Releases only)
+update.json
+update.sig
+SHA256SUMS.txt
+*.p8
+*.dpapi
+*.pem
+*.key
+*.p12
+*.pfx
+.env
+.env.*
+!.env.example
+auth.json
+
+# Logs, temporary files & caches
+*.log
+*.tmp
+*.bak
+__pycache__/
+*.py[cod]
+
+# IDE and AI agent local configs
+.idea/
+.vscode/
+.vs/
+.cursor/
+.claude/
+.codex/
+.gemini/
